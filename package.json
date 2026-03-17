@@ -1,0 +1,74 @@
+{
+  "name": "context-evolution",
+  "displayName": "Context Evolution",
+  "description": "Auto-evolve deepresearch agent context strategies using autoresearch principles",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["AI", "Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "contextEvolution.research",
+        "title": "Deep Research",
+        "category": "Context Evolution"
+      },
+      {
+        "command": "contextEvolution.prepare",
+        "title": "Prepare: Seed Replay Log",
+        "category": "Context Evolution"
+      },
+      {
+        "command": "contextEvolution.runEvolution",
+        "title": "Run Evolution Now",
+        "category": "Context Evolution"
+      },
+      {
+        "command": "contextEvolution.openReview",
+        "title": "Open Review Panel",
+        "category": "Context Evolution"
+      },
+      {
+        "command": "contextEvolution.viewStrategy",
+        "title": "View Current Strategy",
+        "category": "Context Evolution"
+      }
+    ],
+    "configuration": {
+      "title": "Context Evolution",
+      "properties": {
+        "contextEvolution.evolutionHour": {
+          "type": "number",
+          "default": 2,
+          "description": "Hour (0–23) to run the nightly autoresearch improve cycle"
+        },
+        "contextEvolution.replayWindowDays": {
+          "type": "number",
+          "default": 7,
+          "description": "Days of task history to replay per cycle"
+        },
+        "contextEvolution.maxReplayTasks": {
+          "type": "number",
+          "default": 20,
+          "description": "Max tasks replayed per cycle"
+        },
+        "contextEvolution.significantDeltaThreshold": {
+          "type": "number",
+          "default": 15,
+          "description": "Min mean score delta to trigger human review notification"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.0"
+  }
+}
